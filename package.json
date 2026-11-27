@@ -1,6 +1,6 @@
 {
   "name": "simple-pseudo-random-file",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Creates files of random bytes at a chosen size for storage and transfer tests.",
   "type": "module",
   "main": "src/index.js",
