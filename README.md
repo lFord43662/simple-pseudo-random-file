@@ -30,3 +30,10 @@ Storage and transfer tests need payloads of a known size whose contents cannot b
 - `size` must be a non-negative integer; `size: 0` is valid and produces an empty file.
 - If `filePath` is absolute (leading `/`, or a Windows drive prefix), the configured `directory` is ignored and the absolute path is used verbatim. Relative paths are joined to `directory`.
 - `chunkSize` must be a positive integer; it controls the largest buffer allocated at once, so lowering it bounds peak memory for very large files.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
